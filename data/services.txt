@@ -1,0 +1,19 @@
+Company Services & Infrastructure
+=================================
+
+1. IT Support & Equipment
+- Hardware: Standard issue MacBook Pro or Dell XPS (refreshed every 3 years).
+- Connectivity: 1,500 INR monthly internet stipend for remote work.
+- Help Desk: 24/7 technical support for hardware, VPN, and software licensing.
+
+2. Bangalore HQ (Whitefield)
+- Engineering: Cloud Architecture, DevOps, and Platform Engineering.
+- Product: UX/UI Research, Product Analytics, and Strategy.
+- R&D: AI/ML Lab and rapid prototyping.
+- Amenities: Full-service cafeteria, gaming zone, and nursing rooms.
+
+3. Mysore Office (Bogadi)
+- Revenue Operations: Enterprise Sales, Partnerships, and Lead Gen.
+- Growth: Digital Marketing, Content Strategy, and Events.
+- Corporate: Legal, Finance, and Global Compliance.
+

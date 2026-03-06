@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Office Assistant</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 1rem;
+      background: #0f0f12;
+      color: #e4e4e7;
+      min-height: 100vh;
+    }
+    h1 { font-size: 1.25rem; margin-bottom: 1rem; color: #a1a1aa; }
+    #messages {
+      min-height: 200px;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      background: #18181b;
+      border-radius: 8px;
+      border: 1px solid #27272a;
+    }
+    .msg { margin-bottom: 0.75rem; }
+    .msg.user { color: #a5f3fc; }
+    .msg.assistant { color: #d4d4d8; white-space: pre-wrap; word-break: break-word; }
+    .msg.error { color: #fca5a5; }
+    form { display: flex; gap: 0.5rem; }
+    input[type="text"] {
+      flex: 1;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #3f3f46;
+      border-radius: 6px;
+      background: #18181b;
+      color: #e4e4e7;
+      font-size: 1rem;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+    button {
+      padding: 0.6rem 1rem;
+      background: #3b82f6;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button:hover { background: #2563eb; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <h1>Smart Office Assistant</h1>
+  <div id="messages"></div>
+  <form id="form">
+    <input type="text" id="input" placeholder="Ask about offices, services, policies..." autocomplete="off" />
+    <button type="submit" id="send">Send</button>
+  </form>
+
+  <script>
+    const messagesEl = document.getElementById("messages");
+    const form = document.getElementById("form");
+    const input = document.getElementById("input");
+    const sendBtn = document.getElementById("send");
+
+    function addMessage(role, text, isError = false) {
+      const div = document.createElement("div");
+      div.className = "msg " + (isError ? "error" : role);
+      div.textContent = text;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const message = input.value.trim();
+      if (!message) return;
+
+      addMessage("user", message);
+      input.value = "";
+      sendBtn.disabled = true;
+
+      try {
+        const res = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message }),
+        });
+
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          addMessage("assistant", err.error || res.statusText, true);
+          return;
+        }
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let full = "";
+        const div = document.createElement("div");
+        div.className = "msg assistant";
+        messagesEl.appendChild(div);
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          full += decoder.decode(value, { stream: true });
+          div.textContent = full;
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+      } catch (err) {
+        addMessage("assistant", "Request failed: " + err.message, true);
+      } finally {
+        sendBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

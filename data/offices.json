@@ -1,0 +1,36 @@
+[
+  {
+    "id": "blr-1",
+    "name": "Bangalore HQ",
+    "city": "Bangalore",
+    "region": "Doddakallasandra",
+    "address": "16 th A Main, Doddakallasandra, Bangalore 560062",
+    "coordinates": {
+      "lat": 12.9698,
+      "lng": 77.6499
+    },
+    "services": [
+      "Engineering",
+      "Product",
+      "Customer Support",
+      "R&D"
+    ]
+  },
+  {
+    "id": "blr-2",
+    "name": "Mysore Office",
+    "city": "Mysore",
+    "region": "Bogadi",
+    "address": "Bogaadi, Bank colony, Mysore 570001",
+    "coordinates": {
+      "lat": 12.9698,
+      "lng": 77.7499
+    },
+    "services": [
+      "Sales",
+      "Marketing",
+      "Finance",
+      "Legal"
+    ]
+  }
+]

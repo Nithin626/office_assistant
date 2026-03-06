@@ -1,0 +1,24 @@
+Company Policies & Work Guidelines
+==================================
+
+1. Leave & Absence Policy
+- Annual Leave: 22 days per calendar year.
+- Sick/Medical Leave: 12 days annually. Medical certificate required for >3 consecutive days.
+- Maternity Leave: 26 weeks of paid leave.
+- Paternity Leave: 4 weeks of paid leave.
+- Carry-over: Up to 5 days of annual leave can be carried to the next year.
+
+2. Flexible Work & Remote Policy
+- Hybrid Model: Minimum 2-3 days in-office per week. 
+- Work From Home (WFH): Employees are eligible for a one-time home-office setup allowance (see benefits.txt).
+- Core Hours: Presence required (virtual or physical) between 10:00 AM – 4:00 PM IST.
+
+3. Expense & Reimbursement
+- Submission: All claims must be filed within 30 days of the expense.
+- Approvals: Pre-approval from Department Head required for any expense exceeding 5,000 INR.
+- Travel: Economy class for domestic; Premium Economy for international flights over 6 hours.
+
+4. Code of Conduct
+- Zero Tolerance: No discrimination, harassment, or bullying.
+- Confidentiality: Strict protection of IP and client data via NDA.
+- Ethics: Conflict of interest must be disclosed immediately to HR.

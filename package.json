@@ -1,0 +1,19 @@
+{
+  "name": "smart-office-assistant",
+  "version": "1.0.0",
+  "description": "AI assistant with Gemini + Google Search, Maps, and File Search tools",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["gemini", "ai", "assistant", "vercel-ai-sdk"],
+  "license": "MIT",
+  "dependencies": {
+    "@ai-sdk/google": "^1.0.0",
+    "ai": "^4.0.0",
+    "dotenv": "^16.0.0",
+    "express": "^4.18.0",
+    "zod": "^3.23.0"
+  }
+}
